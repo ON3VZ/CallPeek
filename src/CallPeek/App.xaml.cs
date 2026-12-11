@@ -88,6 +88,8 @@ public partial class App : Application
         catch (SocketException)
         {
             ListenerError = Loc.Format("PortInUse", Settings.UdpPort);
+            if (old is null) Dispatcher.BeginInvoke(() =>
+                MessageBox.Show(ListenerError, "CallPeek", MessageBoxButton.OK, MessageBoxImage.Warning));
         }
         StatusChanged?.Invoke();
     }
@@ -121,6 +123,7 @@ public partial class App : Application
             Settings.Save();
             Cache.Dispose();
             Photos.Dispose();
+            Updates.ApplyOnExit();
             Qrz.Dispose();
             Listener?.DisposeAsync().AsTask().Wait(500);
         }

@@ -13,4 +13,7 @@ public partial class HelpWindow : Window
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void Diagnostics_Click(object sender, RoutedEventArgs e) =>
+        new DiagnosticsWindow { Owner = Owner ?? this }.Show();
 }

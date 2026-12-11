@@ -20,7 +20,7 @@
   <data name="ErrorNetwork" xml:space="preserve"><value>QRZ.com niet bereikbaar</value></data>
   <data name="ErrorBadCredentials" xml:space="preserve"><value>QRZ-login geweigerd. Controleer Instellingen.</value></data>
   <data name="ErrorOther" xml:space="preserve"><value>QRZ-fout: {0}</value></data>
-  <data name="PortInUse" xml:space="preserve"><value>UDP-poort {0} is in gebruik. Kies een andere poort in Instellingen.</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>UDP-poort {0} wordt al gebruikt door een ander programma (bijvoorbeeld een tweede CallPeek of een andere logtool). Sluit dat programma of kies een andere poort in Instellingen.</value></data>
   <data name="Settings" xml:space="preserve"><value>Instellingen</value></data>
   <data name="Help" xml:space="preserve"><value>Help</value></data>
   <data name="QrzAccount" xml:space="preserve"><value>QRZ.com-account</value></data>
@@ -84,4 +84,13 @@ Er wordt niets naar Log4OM of een ander programma gestuurd. CallPeek luistert en
   <data name="Later" xml:space="preserve"><value>Later</value></data>
   <data name="Downloading" xml:space="preserve"><value>Update wordt gedownload...</value></data>
   <data name="UpdateFailed" xml:space="preserve"><value>Update mislukt: {0}</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="DiagListening" xml:space="preserve"><value>Luistert op {0}</value></data>
+  <data name="DiagCounts" xml:space="preserve"><value>{0} pakketten ontvangen, {1} herkend als N1MM</value></data>
+  <data name="DiagNoPackets" xml:space="preserve"><value>Nog niets ontvangen. Typ een call in N1MM en druk op spatie, of klik op 'Testpakket sturen'.</value></data>
+  <data name="SendTestPacket" xml:space="preserve"><value>Testpakket sturen</value></data>
+  <data name="TestOk" xml:space="preserve"><value>Testpakket ontvangen: CallPeek werkt.</value></data>
+  <data name="TestFailed" xml:space="preserve"><value>Testpakket niet ontvangen.</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>CallPeek {0} staat klaar en wordt geïnstalleerd zodra je CallPeek afsluit.</value></data>
+  <data name="RestartNow" xml:space="preserve"><value>Nu herstarten</value></data>
 </root>

@@ -20,7 +20,7 @@
   <data name="ErrorNetwork" xml:space="preserve"><value>QRZ.com not reachable</value></data>
   <data name="ErrorBadCredentials" xml:space="preserve"><value>QRZ login refused. Check Settings.</value></data>
   <data name="ErrorOther" xml:space="preserve"><value>QRZ error: {0}</value></data>
-  <data name="PortInUse" xml:space="preserve"><value>UDP port {0} is in use. Choose another port in Settings.</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>UDP port {0} is already used by another program (for example a second CallPeek or another logging tool). Close that program or choose another port in Settings.</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
   <data name="Help" xml:space="preserve"><value>Help</value></data>
   <data name="QrzAccount" xml:space="preserve"><value>QRZ.com account</value></data>
@@ -84,4 +84,13 @@ Nothing is sent to Log4OM or any other program. CallPeek only listens.</value></
   <data name="Later" xml:space="preserve"><value>Later</value></data>
   <data name="Downloading" xml:space="preserve"><value>Downloading update...</value></data>
   <data name="UpdateFailed" xml:space="preserve"><value>Update failed: {0}</value></data>
+  <data name="Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="DiagListening" xml:space="preserve"><value>Listening on {0}</value></data>
+  <data name="DiagCounts" xml:space="preserve"><value>{0} packets received, {1} recognised as N1MM</value></data>
+  <data name="DiagNoPackets" xml:space="preserve"><value>Nothing received yet. Type a call in N1MM and press Space, or click 'Send test packet'.</value></data>
+  <data name="SendTestPacket" xml:space="preserve"><value>Send test packet</value></data>
+  <data name="TestOk" xml:space="preserve"><value>Test packet received: CallPeek works.</value></data>
+  <data name="TestFailed" xml:space="preserve"><value>Test packet not received.</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>CallPeek {0} is ready and will be installed when you close CallPeek.</value></data>
+  <data name="RestartNow" xml:space="preserve"><value>Restart now</value></data>
 </root>

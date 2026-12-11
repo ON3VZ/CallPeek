@@ -102,6 +102,19 @@ await TestSync("Great circle Antwerp to New York", () =>
     Near(path.DistanceKm + path.DistanceLongPathKm, 40030, 20, "circumference");
 });
 
+await TestSync("Remote clock via country time zone", () =>
+{
+    var winter = new DateTime(2026, 12, 11, 23, 39, 0, DateTimeKind.Utc);
+    var be = RemoteClock.For(new QrzRecord { TimeZone = "nonsense" }, new GeoPoint(51.1, 4.2), winter, "be");
+    Assert(be is { IsApproximate: false } && be.Value.LocalTime.Hour == 0 && be.Value.LocalTime.Minute == 39, $"BE winter {be?.LocalTime}");
+    var summer = new DateTime(2027, 5, 1, 12, 0, 0, DateTimeKind.Utc);
+    Assert(RemoteClock.For(null, new GeoPoint(51.1, 4.2), summer, "be")?.LocalTime.Hour == 14, "BE summer CEST");
+    Assert(RemoteClock.For(null, new GeoPoint(34.05, -118.25), summer, "us")?.LocalTime.Hour == 5, "LA");
+    Assert(RemoteClock.For(null, new GeoPoint(21.3, -157.8), summer, "us")?.LocalTime.Hour == 2, "Honolulu");
+    Assert(RemoteClock.For(null, new GeoPoint(55.75, 37.6), summer, "ru")?.LocalTime.Hour == 15, "Moscow");
+    Assert(CountryTimeZones.ZoneFor("us", null) is null, "multi-zone needs position");
+});
+
 await TestSync("Remote clock via time zone id and fallbacks", () =>
 {
     var utc = new DateTime(2027, 5, 1, 12, 0, 0, DateTimeKind.Utc);
@@ -282,18 +295,25 @@ await Test("UDP listener receives an N1MM packet on loopback", async () =>
     listener.PacketReceived += p => got.TrySetResult(p);
     listener.Start();
 
-    // A second listener may bind the same port (shared mode) without crashing either one.
-    // Note: unicast datagrams then reach only one of them, which is why CallPeek uses its own port.
+    // A second listener on the same port must FAIL (exclusive port), never silently steal packets.
     await using var second = new N1mmUdpListener(port);
-    second.PacketReceived += p => got.TrySetResult(p);
-    second.Start();
+    try { second.Start(); throw new Exception("second bind should fail"); }
+    catch (SocketException) { }
 
     using var sender = new UdpClient();
     var bytes = Encoding.UTF8.GetBytes(LookupXml);
     await sender.SendAsync(bytes, bytes.Length, new IPEndPoint(IPAddress.Loopback, port));
     var packet = await got.Task.WaitAsync(TimeSpan.FromSeconds(3));
     Assert(packet.Call == "W1AW", "call");
-    Assert(listener.LastPacketUtc is not null || second.LastPacketUtc is not null, "timestamp");
+    Assert(listener.LastPacketUtc is not null, "timestamp");
+    Assert(listener.DatagramCount == 1 && listener.ValidCount == 1, "counters");
+    Assert(listener.RecentDatagrams[0].Kind.StartsWith("LookupInfo"), "log");
+
+    // Self-test packet used by the diagnostics window.
+    var got2 = new TaskCompletionSource<N1mmPacket>();
+    listener.PacketReceived += p => { if (p.Call == "W1AW") got2.TrySetResult(p); };
+    await listener.SendTestPacketAsync();
+    await got2.Task.WaitAsync(TimeSpan.FromSeconds(3));
 });
 
 try { Directory.Delete(tmp, true); } catch { }

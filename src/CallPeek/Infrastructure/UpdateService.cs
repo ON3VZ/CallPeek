@@ -4,16 +4,17 @@ using Velopack.Sources;
 namespace CallPeek.Infrastructure;
 
 /// <summary>
-/// Checks GitHub Releases for a newer CallPeek. Never installs on its own:
-/// the operator decides when (never in the middle of a pile-up).
-/// Only active when CallPeek was installed with the Setup (not when run from a zip).
+/// Fully automatic updates from GitHub Releases: checks at start and every 6 hours,
+/// downloads in the background, installs when CallPeek is closed (never during a QSO).
+/// "Restart now" applies it immediately. Only active for an installed CallPeek (Setup), not a zip.
 /// </summary>
 public sealed class UpdateService
 {
     public const string RepoUrl = "https://github.com/ON3VZ/CallPeek";
 
     private readonly UpdateManager _manager;
-    private UpdateInfo? _pending;
+    private readonly SemaphoreSlim _gate = new(1, 1);
+    private UpdateInfo? _ready;
 
     public UpdateService(bool includePrereleases)
     {
@@ -21,27 +22,43 @@ public sealed class UpdateService
     }
 
     public bool IsInstalled => _manager.IsInstalled;
+    public string? ReadyVersion => _ready?.TargetFullRelease.Version.ToString();
 
-    /// <summary>Returns the new version number, or null when up to date / not installed / offline.</summary>
-    public async Task<string?> CheckAsync()
+    /// <summary>Checks and downloads. Returns the version that is ready to install, or null.</summary>
+    public async Task<string?> CheckAndDownloadAsync()
     {
         if (!_manager.IsInstalled) return null;
+        if (!await _gate.WaitAsync(0)) return ReadyVersion;
         try
         {
-            _pending = await _manager.CheckForUpdatesAsync();
-            return _pending?.TargetFullRelease.Version.ToString();
+            var info = await _manager.CheckForUpdatesAsync();
+            if (info is null) return ReadyVersion;
+            if (_ready is not null && _ready.TargetFullRelease.Version == info.TargetFullRelease.Version) return ReadyVersion;
+            await _manager.DownloadUpdatesAsync(info);
+            _ready = info;
+            return ReadyVersion;
         }
         catch (Exception)
         {
-            // Offline or GitHub unreachable: try again next start.
-            return null;
+            // Offline or GitHub unreachable: try again at the next check.
+            return ReadyVersion;
+        }
+        finally
+        {
+            _gate.Release();
         }
     }
 
-    public async Task DownloadAndRestartAsync()
+    public void RestartNow()
     {
-        if (_pending is null) return;
-        await _manager.DownloadUpdatesAsync(_pending);
-        _manager.ApplyUpdatesAndRestart(_pending.TargetFullRelease);
+        if (_ready is not null) _manager.ApplyUpdatesAndRestart(_ready.TargetFullRelease);
+    }
+
+    /// <summary>Call when CallPeek closes: installs a downloaded update silently after exit.</summary>
+    public void ApplyOnExit()
+    {
+        if (_ready is null) return;
+        try { _manager.WaitExitThenApplyUpdates(_ready.TargetFullRelease, silent: true, restart: false); }
+        catch (Exception) { /* next start will offer it again */ }
     }
 }

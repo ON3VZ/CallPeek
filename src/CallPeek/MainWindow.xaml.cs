@@ -54,21 +54,29 @@ public partial class MainWindow : Window
             _vm.Photo = photo;
     }
 
+    private readonly System.Windows.Threading.DispatcherTimer _updateTimer = new() { Interval = TimeSpan.FromHours(6) };
+    private bool _updateDismissed;
+
     private async Task CheckForUpdateAsync()
     {
-        var version = await App.Instance.Updates.CheckAsync();
-        if (version is not null)
-            _vm.UpdateText = Loc.Format("UpdateAvailable", version);
+        if (!_updateTimer.IsEnabled)
+        {
+            _updateTimer.Tick += async (_, _) => await CheckForUpdateAsync();
+            _updateTimer.Start();
+        }
+        var version = await App.Instance.Updates.CheckAndDownloadAsync();
+        if (version is not null && !_updateDismissed)
+            _vm.UpdateText = Loc.Format("UpdateReady", version);
     }
 
-    private async void InstallUpdate_Click(object sender, RoutedEventArgs e)
+    private void InstallUpdate_Click(object sender, RoutedEventArgs e)
     {
         _vm.UpdateIdle = false;
-        _vm.UpdateText = Loc.Get("Downloading");
         try
         {
             App.Instance.Settings.Save();
-            await App.Instance.Updates.DownloadAndRestartAsync();
+            App.Instance.Cache.Flush();
+            App.Instance.Updates.RestartNow();
         }
         catch (Exception ex)
         {
@@ -77,7 +85,22 @@ public partial class MainWindow : Window
         }
     }
 
-    private void LaterUpdate_Click(object sender, RoutedEventArgs e) => _vm.UpdateText = "";
+    public void BringToFront()
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Show();
+        Activate();
+        var top = Topmost;
+        Topmost = true;
+        Topmost = top;
+    }
+
+    private void LaterUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        // Hides the banner; the update is still installed when CallPeek is closed.
+        _updateDismissed = true;
+        _vm.UpdateText = "";
+    }
 
     public void ApplyDisplaySettings()
     {

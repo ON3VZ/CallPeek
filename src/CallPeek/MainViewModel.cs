@@ -144,7 +144,9 @@ public sealed class MainViewModel : ObservableObject
         if (r.ItuZone is { } itu) Chips.Add(new Chip($"ITU {itu}", ChipKind.Neutral));
         if (rec?.Lotw == true) Chips.Add(new Chip("✓ LoTW", ChipKind.Good));
         if (rec?.Eqsl == true) Chips.Add(new Chip("✓ eQSL", ChipKind.Good));
-        if (!string.IsNullOrWhiteSpace(rec?.QslManager)) Chips.Add(new Chip(Loc.Format("Manager", rec!.QslManager), ChipKind.Muted));
+        var mgr = rec?.QslManager?.Trim() ?? "";
+        var mgrIsSelf = mgr.Length == 0 || Core.N1mm.Callsign.BaseCall(mgr) == Core.N1mm.Callsign.BaseCall(rec?.Call ?? "");
+        if (!mgrIsSelf) Chips.Add(new Chip(Loc.Format("Manager", rec!.QslManager), ChipKind.Muted));
         else if (rec?.PaperQsl == true) Chips.Add(new Chip(Loc.Get("Direct"), ChipKind.Muted));
         Raise(nameof(ShowChips));
 

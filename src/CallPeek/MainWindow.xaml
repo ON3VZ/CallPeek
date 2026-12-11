@@ -34,7 +34,7 @@
               Visibility="{Binding UpdateText, Converter={StaticResource Vis}}">
         <DockPanel LastChildFill="True">
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-            <Button Content="{l:Loc InstallUpdate}" Padding="10,2" Click="InstallUpdate_Click" IsEnabled="{Binding UpdateIdle}" />
+            <Button Content="{l:Loc RestartNow}" Padding="10,2" Click="InstallUpdate_Click" IsEnabled="{Binding UpdateIdle}" />
             <Button Content="{l:Loc Later}" Padding="10,2" Margin="6,0,0,0" Click="LaterUpdate_Click" IsEnabled="{Binding UpdateIdle}" />
           </StackPanel>
           <TextBlock Text="{Binding UpdateText}" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12"

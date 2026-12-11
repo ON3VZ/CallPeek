@@ -194,6 +194,7 @@ public sealed class LookupService
             approx = r.Grid.Trim().Length <= 4;
         }
 
+        var country = Countries.Resolve(r.Country, r.CountryPrefix);
         PathInfo? path = null;
         if (target is { } t && r.Station is { } st && st.TryGetPoint(out var origin))
             path = GreatCircle.Compute(origin, t);
@@ -202,8 +203,8 @@ public sealed class LookupService
         {
             Path = path,
             PathIsApproximate = approx,
-            RemoteTime = RemoteClock.For(rec, target, _utcNow()),
-            CountryInfo = Countries.Resolve(r.Country, r.CountryPrefix),
+            RemoteTime = RemoteClock.For(rec, target, _utcNow(), country?.FlagCode),
+            CountryInfo = country,
         };
     }
 

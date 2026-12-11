@@ -2,6 +2,22 @@
 
 All notable changes to CallPeek. Version rules: see RELEASING.md.
 
+## [0.3.0] - 2026-12-12
+
+### Added
+- Fully automatic updates: CallPeek checks at start and every 6 hours, downloads in the background and installs when you close CallPeek. "Restart now" installs at once.
+- Only one CallPeek at a time: starting it again brings the running window to the front.
+- Diagnostics window (Help > Diagnostics): shows the port CallPeek listens on, how many packets arrived, the last 30 packets, and a "Send test packet" self-test.
+- Local time per country with daylight saving time (large countries such as USA, Canada, Russia, Australia and Brazil by longitude).
+
+### Changed
+- N1MM theme now uses the exact N1MM Logger+ colours (light blue background, blue-grey tiles, cream labels).
+- The UDP port is opened exclusively. If another program already uses it, CallPeek shows a clear message instead of silently missing lookups (this was the cause of "nothing happens after Space" when two CallPeeks were running).
+
+### Fixed
+- Local time showed UTC with "~" for stations where QRZ gives no usable time zone (for example Belgium).
+- "via <own call>" no longer shown as QSL manager when the manager is the station itself.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

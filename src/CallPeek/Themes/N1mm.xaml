@@ -1,17 +1,17 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Same Windows system colours that N1MM Logger+ uses, so CallPeek looks like part of N1MM. -->
-  <SolidColorBrush x:Key="BgBrush" Color="{x:Static SystemColors.ControlColor}" />
-  <SolidColorBrush x:Key="SurfaceBrush" Color="{x:Static SystemColors.ControlColor}" />
-  <SolidColorBrush x:Key="TileBrush" Color="{x:Static SystemColors.WindowColor}" />
-  <SolidColorBrush x:Key="TextBrush" Color="{x:Static SystemColors.ControlTextColor}" />
-  <SolidColorBrush x:Key="TextMutedBrush" Color="{x:Static SystemColors.GrayTextColor}" />
-  <SolidColorBrush x:Key="BorderBrush" Color="{x:Static SystemColors.ControlDarkColor}" />
-  <SolidColorBrush x:Key="AccentBrush" Color="{x:Static SystemColors.HighlightColor}" />
-  <SolidColorBrush x:Key="AccentBgBrush" Color="{x:Static SystemColors.HighlightColor}" Opacity="0.15" />
-  <SolidColorBrush x:Key="SuccessBrush" Color="#2E6B0E" />
-  <SolidColorBrush x:Key="SuccessBgBrush" Color="#DFF0CF" />
+  <!-- Colours measured from the N1MM Logger+ Entry Window, so CallPeek looks like part of N1MM. -->
+  <SolidColorBrush x:Key="BgBrush" Color="#CDDAEB" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#CDDAEB" />
+  <SolidColorBrush x:Key="TileBrush" Color="#ABC0DC" />
+  <SolidColorBrush x:Key="TextBrush" Color="#000000" />
+  <SolidColorBrush x:Key="TextMutedBrush" Color="#33475F" />
+  <SolidColorBrush x:Key="BorderBrush" Color="#8FA6C4" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#0000FF" />
+  <SolidColorBrush x:Key="AccentBgBrush" Color="#FFFAF0" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#006400" />
+  <SolidColorBrush x:Key="SuccessBgBrush" Color="#FFFAF0" />
   <SolidColorBrush x:Key="WarningBrush" Color="#8A4B00" />
-  <SolidColorBrush x:Key="DangerBrush" Color="#B00020" />
-  <SolidColorBrush x:Key="LoggedBrush" Color="#2E6B0E" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#C00000" />
+  <SolidColorBrush x:Key="LoggedBrush" Color="#006400" />
 </ResourceDictionary>

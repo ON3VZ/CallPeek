@@ -27,7 +27,11 @@ CallPeek only **listens**. It never sends anything to N1MM, Log4OM or any other 
 No .NET installation is needed; everything is included. A portable zip (`CallPeek-win-Portable.zip`) is also attached to each release.
 
 ### Updates
-When a new version is released, CallPeek shows a banner at the top. Click **Install and restart** when it suits you (never in the middle of a pile-up), or **Later**. Your settings, stations and QRZ login are kept.
+Fully automatic: CallPeek checks GitHub at start and every 6 hours, downloads a new version in the background and installs it when you close CallPeek. A banner tells you a new version is ready; click **Restart now** to install at once, or **Later**. Your settings, stations and QRZ login are kept.
+
+## Troubleshooting
+
+Help (question mark) > **Diagnostics** shows the port CallPeek listens on and every packet that arrives. Click **Send test packet**: if that arrives, CallPeek works and the problem is in the N1MM settings. If the N1MM dot is red, another program uses the port: close it or choose another port in Settings.
 
 ## First start
 

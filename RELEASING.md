@@ -52,7 +52,8 @@ During development (`0.y.z`) MINOR is used for new features **and** for breaking
 |---|---|
 | 0.1.0 | Core: N1MM listener, QRZ lookup with cache, encrypted password, station profiles, main window, settings, EN/NL |
 | 0.2.0 | Installer with desktop shortcut, automatic updates (Velopack), country with flag, QRZ photo, N1MM theme |
-| 0.3.0 | First-run wizard with N1MM test button |
-| 0.4.0 | Polish after real contest tests |
+| 0.3.0 | Automatic background updates, single instance, exclusive port, diagnostics window, local time per country, exact N1MM colours |
+| 0.4.0 | First-run wizard with N1MM test button |
+| 0.5.0 | Polish after real contest tests |
 | 1.0.0 | Release candidate approved for OR80WLD |
 | 1.x | Rotor button, QRZ photo, worked before, optional Log4OM forwarding, network mode |
