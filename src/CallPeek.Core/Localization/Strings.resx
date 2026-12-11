@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CallPeek</value></data>
+  <data name="OperatingAs" xml:space="preserve"><value>Operating as</value></data>
+  <data name="Distance" xml:space="preserve"><value>Distance</value></data>
+  <data name="BeamSpLp" xml:space="preserve"><value>Beam SP / LP</value></data>
+  <data name="LocalTime" xml:space="preserve"><value>Local time</value></data>
+  <data name="Approx" xml:space="preserve"><value>approx.</value></data>
+  <data name="WaitingForN1mm" xml:space="preserve"><value>Waiting for N1MM... type a call and press Space</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Not found at QRZ.com</value></data>
+  <data name="NoQrzLogin" xml:space="preserve"><value>No QRZ login set. Open Settings.</value></data>
+  <data name="Logged" xml:space="preserve"><value>Logged</value></data>
+  <data name="Cached" xml:space="preserve"><value>cache</value></data>
+  <data name="Live" xml:space="preserve"><value>QRZ</value></data>
+  <data name="NoStationProfile" xml:space="preserve"><value>Set a locator for {0} to see distance and beam</value></data>
+  <data name="ErrorNetwork" xml:space="preserve"><value>QRZ.com not reachable</value></data>
+  <data name="ErrorBadCredentials" xml:space="preserve"><value>QRZ login refused. Check Settings.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>QRZ error: {0}</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>UDP port {0} is in use. Choose another port in Settings.</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Help" xml:space="preserve"><value>Help</value></data>
+  <data name="QrzAccount" xml:space="preserve"><value>QRZ.com account</value></data>
+  <data name="Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="PasswordStoredHint" xml:space="preserve"><value>Stored encrypted for your Windows account only.</value></data>
+  <data name="TestLogin" xml:space="preserve"><value>Test login</value></data>
+  <data name="Testing" xml:space="preserve"><value>Testing...</value></data>
+  <data name="LoginOk" xml:space="preserve"><value>Login OK. XML subscription active until {0}.</value></data>
+  <data name="LoginOkNoSub" xml:space="preserve"><value>Login OK, but no XML subscription: only limited data is available.</value></data>
+  <data name="LoginFailed" xml:space="preserve"><value>Login failed: {0}</value></data>
+  <data name="Stations" xml:space="preserve"><value>My stations</value></data>
+  <data name="StationsHint" xml:space="preserve"><value>The call you operate with in N1MM selects the station, so distance and beam are measured from where you are.</value></data>
+  <data name="Call" xml:space="preserve"><value>Call</value></data>
+  <data name="Locator" xml:space="preserve"><value>Locator</value></data>
+  <data name="Label" xml:space="preserve"><value>Label</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Connection" xml:space="preserve"><value>N1MM connection</value></data>
+  <data name="UdpPort" xml:space="preserve"><value>UDP port</value></data>
+  <data name="ListenOnNetwork" xml:space="preserve"><value>Also accept packets from other PCs on the network</value></data>
+  <data name="Display" xml:space="preserve"><value>Display</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>Always on top</value></data>
+  <data name="CompactMode" xml:space="preserve"><value>Compact mode</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Dark theme</value></data>
+  <data name="UseMiles" xml:space="preserve"><value>Show distance in miles</value></data>
+  <data name="FontScale" xml:space="preserve"><value>Text size</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>Restart CallPeek to apply the language.</value></data>
+  <data name="CacheDays" xml:space="preserve"><value>Keep lookups for (days)</value></data>
+  <data name="ClearCache" xml:space="preserve"><value>Clear cache</value></data>
+  <data name="CacheEntries" xml:space="preserve"><value>{0} calls in cache</value></data>
+  <data name="UnknownStationTitle" xml:space="preserve"><value>New operating call</value></data>
+  <data name="UnknownStationPrompt" xml:space="preserve"><value>N1MM reports that you are operating as {0}. Where is this station? Enter its locator (for example JO20ee).</value></data>
+  <data name="InvalidLocator" xml:space="preserve"><value>Enter a valid locator, for example JO20ee.</value></data>
+  <data name="InvalidCall" xml:space="preserve"><value>Enter a valid call.</value></data>
+  <data name="InvalidPort" xml:space="preserve"><value>Port must be between 1024 and 65535.</value></data>
+  <data name="Bureau" xml:space="preserve"><value>Bureau</value></data>
+  <data name="Direct" xml:space="preserve"><value>Direct</value></data>
+  <data name="Manager" xml:space="preserve"><value>via {0}</value></data>
+  <data name="ManualLookupHint" xml:space="preserve"><value>Type a call and press Enter</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Setting up N1MM</value></data>
+  <data name="HelpText" xml:space="preserve"><value>1. In N1MM Logger+, open the Entry Window menu Config and choose 'Configure Ports, Mode Control, Winkey, etc...'.
+2. Go to the tab 'Broadcast Data'.
+3. Tick 'External Callsign Lookup' and enter 127.0.0.1:{0} in its address field.
+4. Optional, to see 'Logged' in CallPeek: tick 'Contacts' and add 127.0.0.1:{0} to its address field, separated by a space. Example: 127.0.0.1:12060 127.0.0.1:{0}
+   Leave 127.0.0.1:12060 in place if the WLD Field Day Tracker or another tool uses it.
+5. Click OK. Type a call in the Entry Window and press Space: CallPeek shows the station.
+
+Nothing is sent to Log4OM or any other program. CallPeek only listens.</value></data>
+</root>

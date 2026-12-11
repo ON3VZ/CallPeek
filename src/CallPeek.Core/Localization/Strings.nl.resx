@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CallPeek</value></data>
+  <data name="OperatingAs" xml:space="preserve"><value>Actief als</value></data>
+  <data name="Distance" xml:space="preserve"><value>Afstand</value></data>
+  <data name="BeamSpLp" xml:space="preserve"><value>Richting SP / LP</value></data>
+  <data name="LocalTime" xml:space="preserve"><value>Lokale tijd</value></data>
+  <data name="Approx" xml:space="preserve"><value>ong.</value></data>
+  <data name="WaitingForN1mm" xml:space="preserve"><value>Wacht op N1MM... typ een call en druk op spatie</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Niet gevonden bij QRZ.com</value></data>
+  <data name="NoQrzLogin" xml:space="preserve"><value>Geen QRZ-login ingesteld. Open Instellingen.</value></data>
+  <data name="Logged" xml:space="preserve"><value>Gelogd</value></data>
+  <data name="Cached" xml:space="preserve"><value>cache</value></data>
+  <data name="Live" xml:space="preserve"><value>QRZ</value></data>
+  <data name="NoStationProfile" xml:space="preserve"><value>Stel een locator in voor {0} om afstand en richting te zien</value></data>
+  <data name="ErrorNetwork" xml:space="preserve"><value>QRZ.com niet bereikbaar</value></data>
+  <data name="ErrorBadCredentials" xml:space="preserve"><value>QRZ-login geweigerd. Controleer Instellingen.</value></data>
+  <data name="ErrorOther" xml:space="preserve"><value>QRZ-fout: {0}</value></data>
+  <data name="PortInUse" xml:space="preserve"><value>UDP-poort {0} is in gebruik. Kies een andere poort in Instellingen.</value></data>
+  <data name="Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Help" xml:space="preserve"><value>Help</value></data>
+  <data name="QrzAccount" xml:space="preserve"><value>QRZ.com-account</value></data>
+  <data name="Username" xml:space="preserve"><value>Gebruikersnaam</value></data>
+  <data name="Password" xml:space="preserve"><value>Wachtwoord</value></data>
+  <data name="PasswordStoredHint" xml:space="preserve"><value>Versleuteld bewaard, enkel leesbaar voor jouw Windows-account.</value></data>
+  <data name="TestLogin" xml:space="preserve"><value>Login testen</value></data>
+  <data name="Testing" xml:space="preserve"><value>Bezig met testen...</value></data>
+  <data name="LoginOk" xml:space="preserve"><value>Login OK. XML-abonnement actief tot {0}.</value></data>
+  <data name="LoginOkNoSub" xml:space="preserve"><value>Login OK, maar geen XML-abonnement: er zijn maar beperkte gegevens beschikbaar.</value></data>
+  <data name="LoginFailed" xml:space="preserve"><value>Login mislukt: {0}</value></data>
+  <data name="Stations" xml:space="preserve"><value>Mijn stations</value></data>
+  <data name="StationsHint" xml:space="preserve"><value>De call waarmee je in N1MM werkt kiest het station, zodat afstand en richting gemeten worden vanaf waar je staat.</value></data>
+  <data name="Call" xml:space="preserve"><value>Call</value></data>
+  <data name="Locator" xml:space="preserve"><value>Locator</value></data>
+  <data name="Label" xml:space="preserve"><value>Omschrijving</value></data>
+  <data name="Add" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Remove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Connection" xml:space="preserve"><value>Verbinding met N1MM</value></data>
+  <data name="UdpPort" xml:space="preserve"><value>UDP-poort</value></data>
+  <data name="ListenOnNetwork" xml:space="preserve"><value>Ook pakketten van andere pc's in het netwerk aanvaarden</value></data>
+  <data name="Display" xml:space="preserve"><value>Weergave</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>Altijd bovenaan</value></data>
+  <data name="CompactMode" xml:space="preserve"><value>Compacte modus</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Donker thema</value></data>
+  <data name="UseMiles" xml:space="preserve"><value>Afstand in mijl tonen</value></data>
+  <data name="FontScale" xml:space="preserve"><value>Tekstgrootte</value></data>
+  <data name="Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="RestartToApply" xml:space="preserve"><value>Herstart CallPeek om de taal toe te passen.</value></data>
+  <data name="CacheDays" xml:space="preserve"><value>Opzoekingen bewaren (dagen)</value></data>
+  <data name="ClearCache" xml:space="preserve"><value>Cache wissen</value></data>
+  <data name="CacheEntries" xml:space="preserve"><value>{0} calls in cache</value></data>
+  <data name="UnknownStationTitle" xml:space="preserve"><value>Nieuwe call</value></data>
+  <data name="UnknownStationPrompt" xml:space="preserve"><value>N1MM meldt dat je werkt als {0}. Waar staat dit station? Geef de locator in (bijvoorbeeld JO20ee).</value></data>
+  <data name="InvalidLocator" xml:space="preserve"><value>Geef een geldige locator in, bijvoorbeeld JO20ee.</value></data>
+  <data name="InvalidCall" xml:space="preserve"><value>Geef een geldige call in.</value></data>
+  <data name="InvalidPort" xml:space="preserve"><value>De poort moet tussen 1024 en 65535 liggen.</value></data>
+  <data name="Bureau" xml:space="preserve"><value>Bureau</value></data>
+  <data name="Direct" xml:space="preserve"><value>Direct</value></data>
+  <data name="Manager" xml:space="preserve"><value>via {0}</value></data>
+  <data name="ManualLookupHint" xml:space="preserve"><value>Typ een call en druk op Enter</value></data>
+  <data name="Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>N1MM instellen</value></data>
+  <data name="HelpText" xml:space="preserve"><value>1. Open in N1MM Logger+ in het Entry Window het menu Config en kies 'Configure Ports, Mode Control, Winkey, etc...'.
+2. Ga naar het tabblad 'Broadcast Data'.
+3. Vink 'External Callsign Lookup' aan en typ 127.0.0.1:{0} in het adresveld ernaast.
+4. Optioneel, om 'Gelogd' te zien in CallPeek: vink 'Contacts' aan en voeg 127.0.0.1:{0} toe in het adresveld, gescheiden door een spatie. Voorbeeld: 127.0.0.1:12060 127.0.0.1:{0}
+   Laat 127.0.0.1:12060 staan als de WLD Field Day Tracker of een andere tool die gebruikt.
+5. Klik op OK. Typ een call in het Entry Window en druk op spatie: CallPeek toont het station.
+
+Er wordt niets naar Log4OM of een ander programma gestuurd. CallPeek luistert enkel.</value></data>
+</root>

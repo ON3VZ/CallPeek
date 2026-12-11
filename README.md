@@ -1,0 +1,70 @@
+# CallPeek
+
+A small always-on-top window for Windows that runs next to **N1MM Logger+**.
+Type a call in the N1MM Entry Window and press **Space**: CallPeek instantly shows who you are working, using the QRZ.com XML API.
+
+- Call, first name (for "GE JOHN"), full name, city and country
+- Distance, beam heading short path / long path
+- Local time at the other station
+- Locator, CQ zone, ITU zone, LoTW, eQSL, QSL manager
+- "Logged" marker once the QSO is in the N1MM log
+
+CallPeek only **listens**. It never sends anything to N1MM, Log4OM or any other program.
+
+## Requirements
+
+- Windows 10 or 11 (64-bit)
+- N1MM Logger+
+- A QRZ.com account. A **QRZ XML Logbook Data subscription** is needed for full data; without it QRZ only returns limited fields.
+
+## Install
+
+1. Download the latest `CallPeek-x.y.z-win-x64.zip` from the **Releases** page of this repository.
+2. Unzip it to a folder of your choice, for example `C:\Tools\CallPeek`.
+3. Start `CallPeek.exe`. Windows SmartScreen may warn because the program is not code-signed: click **More info**, then **Run anyway**.
+
+No .NET installation is needed; everything is included.
+
+## First start
+
+Settings open automatically:
+
+1. **QRZ.com account**: enter your QRZ username and password, click **Test login**. The password is stored encrypted (Windows DPAPI) and can only be read by your Windows account on this PC.
+2. **My stations**: add every call you operate with in N1MM and its locator, for example `ON3VZ` with your home locator. When N1MM reports a call that is not in the list (for example a special event call), CallPeek asks once for its locator.
+3. **N1MM connection**: shows the exact N1MM settings (see below). Default port is **12062**.
+
+## N1MM settings
+
+1. In the N1MM **Entry Window**, open menu **Config** and choose **Configure Ports, Mode Control, Winkey, etc...**
+2. Open the tab **Broadcast Data**.
+3. Tick **External Callsign Lookup** and enter `127.0.0.1:12062` in its address field.
+4. Optional, to see "Logged" in CallPeek: tick **Contacts** and add `127.0.0.1:12062` to its address field, separated by a space from what is already there. Example:
+   `127.0.0.1:12060 127.0.0.1:12062`
+   Keep `127.0.0.1:12060` if the WLD Field Day Tracker (or another tool) uses it.
+5. Click **OK**. Type a call and press **Space**.
+
+Why a separate port: when two programs share one UDP port, each packet reaches only one of them. Using 12062 for CallPeek keeps every other tool working.
+
+## Status bar
+
+| Dot | Green | Orange | Red |
+|---|---|---|---|
+| N1MM | packets received | listening, nothing received yet | port in use (choose another in Settings) |
+| QRZ XML | logged in, subscription active | logged in, no XML subscription | no login or login refused |
+
+## Privacy and security
+
+- QRZ traffic uses HTTPS only; the password is sent in the request body, never in a URL.
+- The password is never written to a plain file or log.
+- By default CallPeek only accepts packets from this PC (127.0.0.1).
+- Incoming packets are size-limited and parsed without DTD or external entities.
+- No telemetry. Data is stored in `%LocalAppData%\CallPeek`.
+
+## Build from source
+
+```
+dotnet build CallPeek.sln -c Release
+dotnet run --project tests/CallPeek.Core.Tests
+```
+
+Releases are automatic: see [RELEASING.md](RELEASING.md).

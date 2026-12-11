@@ -1,0 +1,90 @@
+<Window x:Class="CallPeek.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:CallPeek.Infrastructure"
+        Title="{l:Loc Settings}" Width="560" Height="520" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize" ShowInTaskbar="False">
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+      <TextBlock x:Name="ValidationText" Foreground="Firebrick" VerticalAlignment="Center" Margin="0,0,12,0" MaxWidth="330" TextWrapping="Wrap" />
+      <Button Content="{l:Loc Save}" Width="100" IsDefault="True" Click="Save_Click" />
+      <Button Content="{l:Loc Cancel}" Width="100" Margin="8,0,0,0" IsCancel="True" />
+    </StackPanel>
+
+    <TabControl x:Name="Tabs">
+      <!-- QRZ -->
+      <TabItem Header="{l:Loc QrzAccount}">
+        <StackPanel Margin="12">
+          <TextBlock Text="{l:Loc Username}" />
+          <TextBox x:Name="UsernameBox" Margin="0,2,0,10" Padding="3" />
+          <TextBlock Text="{l:Loc Password}" />
+          <PasswordBox x:Name="PasswordBox" Margin="0,2,0,2" Padding="3" />
+          <TextBlock Text="{l:Loc PasswordStoredHint}" FontSize="11" Foreground="Gray" Margin="0,0,0,10" />
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="TestButton" Content="{l:Loc TestLogin}" Padding="12,3" Click="TestLogin_Click" />
+          </StackPanel>
+          <TextBlock x:Name="LoginResult" Margin="0,10,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+      </TabItem>
+
+      <!-- Stations -->
+      <TabItem Header="{l:Loc Stations}">
+        <DockPanel Margin="12">
+          <TextBlock DockPanel.Dock="Top" Text="{l:Loc StationsHint}" TextWrapping="Wrap" Margin="0,0,0,8" />
+          <DataGrid x:Name="StationsGrid" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True"
+                    HeadersVisibility="Column" RowHeaderWidth="0">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="{l:Loc Call}" Binding="{Binding Call, UpdateSourceTrigger=PropertyChanged}" Width="120" />
+              <DataGridTextColumn Header="{l:Loc Locator}" Binding="{Binding Locator, UpdateSourceTrigger=PropertyChanged}" Width="110" />
+              <DataGridTextColumn Header="{l:Loc Label}" Binding="{Binding Label, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+      <!-- N1MM -->
+      <TabItem Header="{l:Loc Connection}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="12">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="{l:Loc UdpPort}" VerticalAlignment="Center" Width="90" />
+              <TextBox x:Name="PortBox" Width="80" Padding="3" />
+            </StackPanel>
+            <CheckBox x:Name="NetworkBox" Content="{l:Loc ListenOnNetwork}" Margin="0,8,0,12" />
+            <TextBlock FontWeight="SemiBold" Text="{l:Loc HelpTitle}" Margin="0,0,0,4" />
+            <TextBox x:Name="HelpBox" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Display -->
+      <TabItem Header="{l:Loc Display}">
+        <StackPanel Margin="12">
+          <CheckBox x:Name="TopBox" Content="{l:Loc AlwaysOnTop}" Margin="0,0,0,6" />
+          <CheckBox x:Name="CompactBox" Content="{l:Loc CompactMode}" Margin="0,0,0,6" />
+          <CheckBox x:Name="DarkBox" Content="{l:Loc DarkTheme}" Margin="0,0,0,6" />
+          <CheckBox x:Name="MilesBox" Content="{l:Loc UseMiles}" Margin="0,0,0,12" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="{l:Loc FontScale}" Width="170" VerticalAlignment="Center" />
+            <Slider x:Name="ScaleSlider" Minimum="0.8" Maximum="1.6" TickFrequency="0.1" IsSnapToTickEnabled="True" Width="180" />
+            <TextBlock Text="{Binding Value, ElementName=ScaleSlider, StringFormat={}{0:P0}}" Margin="8,0,0,0" VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <TextBlock Text="{l:Loc Language}" Width="170" VerticalAlignment="Center" />
+            <ComboBox x:Name="LanguageBox" Width="180">
+              <ComboBoxItem Tag="en" Content="English" />
+              <ComboBoxItem Tag="nl" Content="Nederlands" />
+            </ComboBox>
+          </StackPanel>
+          <TextBlock Text="{l:Loc RestartToApply}" FontSize="11" Foreground="Gray" Margin="170,0,0,12" />
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{l:Loc CacheDays}" Width="170" VerticalAlignment="Center" />
+            <TextBox x:Name="CacheDaysBox" Width="60" Padding="3" />
+            <Button Content="{l:Loc ClearCache}" Margin="12,0,0,0" Padding="10,2" Click="ClearCache_Click" />
+          </StackPanel>
+          <TextBlock x:Name="CacheInfo" Margin="170,4,0,0" FontSize="11" Foreground="Gray" />
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

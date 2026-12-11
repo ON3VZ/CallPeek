@@ -1,0 +1,114 @@
+name: Build, test and release
+
+# Every push and pull request is built and tested on Windows.
+# A push to main with a version number (Directory.Build.props) that has no
+# release yet automatically creates tag vX.Y.Z and a GitHub Release with the
+# zip and the notes from CHANGELOG.md. See RELEASING.md.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Read version
+        id: version
+        shell: bash
+        run: |
+          v=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
+          if ! [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Invalid version '$v'"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Version $v"
+
+      - name: Check changelog has this version
+        shell: bash
+        run: grep -q "^## \[${{ steps.version.outputs.version }}\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for ${{ steps.version.outputs.version }}"; exit 1; }
+
+      - name: Restore
+        run: dotnet restore CallPeek.sln
+
+      - name: Build
+        run: dotnet build CallPeek.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet run --project tests/CallPeek.Core.Tests -c Release --no-build
+
+      - name: Publish (self-contained, single file, win-x64)
+        run: dotnet publish src/CallPeek/CallPeek.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath "CallPeek-${{ steps.version.outputs.version }}-win-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CallPeek-${{ steps.version.outputs.version }}-win-x64
+          path: CallPeek-${{ steps.version.outputs.version }}-win-x64.zip
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skip if this version is already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.build.outputs.version }}"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "Tag $tag exists, nothing to release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v4
+        if: steps.check.outputs.skip == 'false'
+        with:
+          name: CallPeek-${{ needs.build.outputs.version }}-win-x64
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          v="${{ needs.build.outputs.version }}"
+          awk -v v="$v" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > notes.md
+          cat notes.md
+
+      - name: Create tag and GitHub Release
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.build.outputs.version }}"
+          pre=""
+          if [[ "$v" == 0.* ]]; then pre="--prerelease"; fi
+          gh release create "v$v" "CallPeek-$v-win-x64.zip" \
+            --target "${{ github.sha }}" \
+            --title "CallPeek $v" \
+            --notes-file notes.md $pre
