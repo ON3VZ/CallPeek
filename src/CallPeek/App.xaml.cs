@@ -24,6 +24,8 @@ public partial class App : Application
     public LookupService Lookup { get; private set; } = null!;
     public N1mmUdpListener? Listener { get; private set; }
     public string ListenerError { get; private set; } = "";
+    public PhotoService Photos { get; private set; } = null!;
+    public UpdateService Updates { get; private set; } = null!;
 
     public static string VersionText =>
         Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "0.0.0";
@@ -39,7 +41,7 @@ public partial class App : Application
         AppPaths.Ensure();
         Settings = AppSettings.Load();
         Loc.SetLanguage(Settings.Language);
-        ApplyTheme(Settings.DarkTheme);
+        ApplyTheme(Settings.Theme);
 
         Secrets = new DpapiSecretStore(AppPaths.SecretFile);
         Qrz = new QrzClient($"CallPeek {VersionText}");
@@ -50,6 +52,8 @@ public partial class App : Application
         Cache = new LookupCache(AppPaths.CacheFile, TimeSpan.FromDays(Settings.CacheDays));
         Profiles = new StationProfileStore(AppPaths.ProfilesFile);
         Lookup = new LookupService(Qrz, Cache, Profiles);
+        Photos = new PhotoService();
+        Updates = new UpdateService(includePrereleases: VersionText.StartsWith("0.", StringComparison.Ordinal));
 
         var window = new MainWindow();
         MainWindow = window;
@@ -96,9 +100,10 @@ public partial class App : Application
         await Dispatcher.InvokeAsync(() => StatusChanged?.Invoke());
     }
 
-    public void ApplyTheme(bool dark)
+    public void ApplyTheme(string theme)
     {
-        var dict = new ResourceDictionary { Source = new Uri(dark ? "Themes/Dark.xaml" : "Themes/Light.xaml", UriKind.Relative) };
+        var file = theme switch { "light" => "Themes/Light.xaml", "n1mm" => "Themes/N1mm.xaml", _ => "Themes/Dark.xaml" };
+        var dict = new ResourceDictionary { Source = new Uri(file, UriKind.Relative) };
         Resources.MergedDictionaries[0] = dict;
     }
 
@@ -115,6 +120,7 @@ public partial class App : Application
         {
             Settings.Save();
             Cache.Dispose();
+            Photos.Dispose();
             Qrz.Dispose();
             Listener?.DisposeAsync().AsTask().Wait(500);
         }

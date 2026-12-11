@@ -120,7 +120,7 @@ public sealed class LookupService
             MyCall = myCall,
             Station = station,
             Stage = LookupStage.N1mmOnly,
-            Country = packet.CountryPrefix,
+            CountryPrefix = packet.CountryPrefix,
             Continent = packet.Continent,
             CqZone = packet.Zone,
             Grid = packet.GridSquare,
@@ -203,6 +203,7 @@ public sealed class LookupService
             Path = path,
             PathIsApproximate = approx,
             RemoteTime = RemoteClock.For(rec, target, _utcNow()),
+            CountryInfo = Countries.Resolve(r.Country, r.CountryPrefix),
         };
     }
 

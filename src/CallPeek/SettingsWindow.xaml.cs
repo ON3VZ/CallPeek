@@ -38,7 +38,8 @@ public partial class SettingsWindow : Window
 
         TopBox.IsChecked = s.AlwaysOnTop;
         CompactBox.IsChecked = s.CompactMode;
-        DarkBox.IsChecked = s.DarkTheme;
+        PhotoBox.IsChecked = s.ShowPhoto;
+        ThemeBox.SelectedIndex = s.Theme switch { "light" => 1, "n1mm" => 2, _ => 0 };
         MilesBox.IsChecked = s.UseMiles;
         ScaleSlider.Value = s.FontScale;
         LanguageBox.SelectedIndex = s.Language == "nl" ? 1 : 0;
@@ -129,7 +130,9 @@ public partial class SettingsWindow : Window
         s.ListenOnNetwork = NetworkBox.IsChecked == true;
         s.AlwaysOnTop = TopBox.IsChecked == true;
         s.CompactMode = CompactBox.IsChecked == true;
-        s.DarkTheme = DarkBox.IsChecked == true;
+        s.ShowPhoto = PhotoBox.IsChecked == true;
+        s.Theme = (ThemeBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "dark";
+        s.DarkTheme = s.Theme == "dark";
         s.UseMiles = MilesBox.IsChecked == true;
         s.FontScale = Math.Round(ScaleSlider.Value, 1);
         s.Language = (LanguageBox.SelectedItem as ComboBoxItem)?.Tag as string ?? "en";
@@ -141,7 +144,7 @@ public partial class SettingsWindow : Window
         s.FirstRunDone = true;
         s.Save();
 
-        app.ApplyTheme(s.DarkTheme);
+        app.ApplyTheme(s.Theme);
         if (port != oldPort || s.ListenOnNetwork != oldNetwork) app.RestartListener();
         if (s.Language != oldLanguage)
             MessageBox.Show(this, Loc.Get("RestartToApply"), "CallPeek", MessageBoxButton.OK, MessageBoxImage.Information);

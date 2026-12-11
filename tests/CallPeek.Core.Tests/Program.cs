@@ -200,6 +200,22 @@ await TestSync("Localization EN and NL", () =>
     Loc.SetLanguage("en");
 });
 
+await TestSync("Countries and flags", () =>
+{
+    Assert(Countries.Resolve("Belgium")?.FlagCode == "be", "be");
+    Assert(Countries.Resolve("United States")?.FlagCode == "us", "us");
+    Assert(Countries.Resolve("England")?.FlagCode == "gb-eng", "england");
+    Assert(Countries.Resolve("Sardinia")?.FlagCode == "it", "sardinia");
+    Assert(Countries.Resolve("Canary Islands")?.FlagCode == "ic", "canary");
+    Assert(Countries.Resolve("Germany")?.FlagCode == "de", "germany via ISO name");
+    Assert(Countries.Resolve("Japan")?.FlagCode == "jp", "japan via ISO name");
+    var fromPrefix = Countries.Resolve("", "DL");
+    Assert(fromPrefix?.Name == "Germany" && fromPrefix.FlagCode == "de", "prefix fallback");
+    var unknown = Countries.Resolve("Atlantis");
+    Assert(unknown?.Name == "Atlantis" && unknown.FlagCode is null, "unknown keeps name, no flag");
+    Assert(Countries.Resolve("", "") is null, "nothing");
+});
+
 // ---------- Lookup service ----------
 await Test("Lookup flow: N1MM data first, then QRZ, with geometry", async () =>
 {
@@ -215,7 +231,7 @@ await Test("Lookup flow: N1MM data first, then QRZ, with geometry", async () =>
     N1mmParser.TryParse(Encoding.UTF8.GetBytes(LookupXml.Replace("OR80WLD", "ON3VZ")), out var p);
     svc.HandlePacket(p);
     await done.Task.WaitAsync(TimeSpan.FromSeconds(3));
-    Assert(results[0].Stage == LookupStage.N1mmOnly && results[0].Country == "K", "first result from N1MM");
+    Assert(results[0].Stage == LookupStage.N1mmOnly && results[0].CountryInfo?.FlagCode == "us", "first result from N1MM");
     var live = results.Last();
     Assert(live.Record?.CallName == "Hiram" && live.Path is not null, "live with path");
     Near(live.Path!.Value.BearingShortPath, 290, 4, "beam W1AW");

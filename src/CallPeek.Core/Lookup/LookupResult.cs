@@ -24,7 +24,12 @@ public sealed record LookupResult
     public LookupStage Stage { get; init; }
     public QrzRecord? Record { get; init; }
 
+    /// <summary>Country name from QRZ (empty until QRZ answered).</summary>
     public string Country { get; init; } = "";
+    /// <summary>Country prefix as N1MM reports it ("K", "DL", "ON").</summary>
+    public string CountryPrefix { get; init; } = "";
+    /// <summary>Resolved display name and flag (QRZ name first, N1MM prefix as fallback).</summary>
+    public CountryInfo? CountryInfo { get; init; }
     public string Continent { get; init; } = "";
     public string Grid { get; init; } = "";
     public int? CqZone { get; init; }

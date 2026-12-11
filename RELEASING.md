@@ -6,7 +6,7 @@
 2. Every change that should reach users gets a section in `CHANGELOG.md` with that same number.
 3. Push (or merge) to `main`. GitHub Actions then automatically:
    - builds and tests on Windows,
-   - publishes `CallPeek-X.Y.Z-win-x64.zip`,
+   - packages `CallPeek-win-Setup.exe`, `CallPeek-win-Portable.zip` and the update files with Velopack,
    - creates tag `vX.Y.Z` and a GitHub Release with the changelog section as release notes.
 4. If the tag already exists, nothing is released (a normal push without a version bump is just built and tested).
 
@@ -51,7 +51,8 @@ During development (`0.y.z`) MINOR is used for new features **and** for breaking
 | Version | Content |
 |---|---|
 | 0.1.0 | Core: N1MM listener, QRZ lookup with cache, encrypted password, station profiles, main window, settings, EN/NL |
-| 0.2.0 | Installer with automatic updates (Velopack), first-run wizard with N1MM test button |
-| 0.3.0 | Polish after real contest tests |
+| 0.2.0 | Installer with desktop shortcut, automatic updates (Velopack), country with flag, QRZ photo, N1MM theme |
+| 0.3.0 | First-run wizard with N1MM test button |
+| 0.4.0 | Polish after real contest tests |
 | 1.0.0 | Release candidate approved for OR80WLD |
 | 1.x | Rotor button, QRZ photo, worked before, optional Log4OM forwarding, network mode |

@@ -1,5 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.IO;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using CallPeek.Core.Localization;
 using CallPeek.Core.Lookup;
 using CallPeek.Core.Qrz;
@@ -17,7 +20,11 @@ public enum Health { Unknown, Ok, Warning, Error }
 public sealed class MainViewModel : ObservableObject
 {
     private string _call = "";
-    private string _badge = "";
+    private string _countryName = "";
+    private string _continent = "";
+    private ImageSource? _flag;
+    private ImageSource? _photo;
+    private static readonly Dictionary<string, ImageSource?> FlagCache = new();
     private string _callName = "";
     private string _fullName = "";
     private string _location = "";
@@ -40,7 +47,17 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<Chip> Chips { get; } = [];
 
     public string Call { get => _call; private set => Set(ref _call, value); }
-    public string Badge { get => _badge; private set => Set(ref _badge, value); }
+    public string CountryName { get => _countryName; private set => Set(ref _countryName, value); }
+    public string Continent { get => _continent; private set => Set(ref _continent, value); }
+    public ImageSource? Flag { get => _flag; private set => Set(ref _flag, value); }
+    public ImageSource? Photo { get => _photo; set { if (Set(ref _photo, value)) Raise(nameof(ShowPhoto)); } }
+    public bool ShowPhoto => Photo is not null && !IsCompact;
+    public long Sequence { get; private set; }
+
+    private string _updateText = "";
+    private bool _updateIdle = true;
+    public string UpdateText { get => _updateText; set => Set(ref _updateText, value); }
+    public bool UpdateIdle { get => _updateIdle; set => Set(ref _updateIdle, value); }
     public string CallName { get => _callName; private set => Set(ref _callName, value); }
     public string FullName { get => _fullName; private set { if (Set(ref _fullName, value)) Raise(nameof(FullNameShown)); } }
     public string Location { get => _location; private set { if (Set(ref _location, value)) Raise(nameof(ShowLocation)); } }
@@ -70,7 +87,7 @@ public sealed class MainViewModel : ObservableObject
     public bool IsCompact
     {
         get => _isCompact;
-        set { if (Set(ref _isCompact, value)) { Raise(nameof(FullNameShown)); Raise(nameof(ShowLocation)); Raise(nameof(ShowChips)); } }
+        set { if (Set(ref _isCompact, value)) { Raise(nameof(FullNameShown)); Raise(nameof(ShowLocation)); Raise(nameof(ShowChips)); Raise(nameof(ShowPhoto)); } }
     }
     public string LoggedText => Loc.Get("Logged");
 
@@ -85,13 +102,17 @@ public sealed class MainViewModel : ObservableObject
 
         HasResult = true;
         IsLogged = r.IsLogged;
+        if (r.Sequence != Sequence || r.Call != Call) Photo = null;
+        Sequence = r.Sequence;
+        CountryName = r.CountryInfo?.Name ?? "";
+        Continent = string.IsNullOrWhiteSpace(r.Continent) ? "" : "· " + r.Continent;
+        Flag = LoadFlag(r.CountryInfo?.FlagCode);
         Call = r.Call;
-        Badge = string.Join(" · ", new[] { ShortCountry(r.Country), r.Continent }.Where(s => !string.IsNullOrWhiteSpace(s)));
 
         CallName = rec?.CallName ?? "";
         var full = rec is null ? "" : (!string.IsNullOrWhiteSpace(rec.NameFormatted) ? rec.NameFormatted : $"{rec.FirstName} {rec.LastName}".Trim());
         FullName = full.Equals(CallName, StringComparison.OrdinalIgnoreCase) ? "" : full;
-        Location = rec is null ? "" : string.Join(", ", new[] { rec.City, rec.State, rec.Country }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        Location = rec is null ? "" : string.Join(", ", new[] { rec.City, rec.State }.Where(s => !string.IsNullOrWhiteSpace(s)));
 
         if (r.Path is { } p)
         {
@@ -187,11 +208,26 @@ public sealed class MainViewModel : ObservableObject
         else { QrzHealth = Health.Warning; QrzTip = Loc.Get("LoginOkNoSub"); }
     }
 
-    private static string ShortCountry(string c) => c switch
+    private static ImageSource? LoadFlag(string? code)
     {
-        "United States" => "USA",
-        "United Kingdom" => "UK",
-        "Federal Republic of Germany" => "Germany",
-        _ => c,
-    };
+        if (string.IsNullOrEmpty(code)) return null;
+        if (FlagCache.TryGetValue(code, out var cached)) return cached;
+        ImageSource? img = null;
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri($"pack://application:,,,/Assets/Flags/{code}.png", UriKind.Absolute);
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+            img = bmp;
+        }
+        catch (Exception ex) when (ex is IOException or NotSupportedException or UriFormatException)
+        {
+            img = null;
+        }
+        FlagCache[code] = img;
+        return img;
+    }
 }

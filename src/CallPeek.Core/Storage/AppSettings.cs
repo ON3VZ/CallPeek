@@ -10,6 +10,9 @@ public sealed class AppSettings
     public bool AlwaysOnTop { get; set; } = true;
     public bool CompactMode { get; set; }
     public bool DarkTheme { get; set; } = true;
+    /// <summary>"dark", "light" or "n1mm" (Windows system colours, same as N1MM Logger+).</summary>
+    public string Theme { get; set; } = "";
+    public bool ShowPhoto { get; set; } = true;
     public bool UseMiles { get; set; }
     public double FontScale { get; set; } = 1.0;
     public int CacheDays { get; set; } = 7;
@@ -18,7 +21,7 @@ public sealed class AppSettings
     public double? WindowWidth { get; set; }
     public bool FirstRunDone { get; set; }
 
-    public static AppSettings Load() => JsonFile.Read<AppSettings>(AppPaths.SettingsFile)?.Sanitize() ?? new AppSettings();
+    public static AppSettings Load() => (JsonFile.Read<AppSettings>(AppPaths.SettingsFile) ?? new AppSettings()).Sanitize();
 
     public void Save() => JsonFile.Write(AppPaths.SettingsFile, this);
 
@@ -28,6 +31,7 @@ public sealed class AppSettings
         if (CacheDays is < 0 or > 365) CacheDays = 7;
         if (FontScale is < 0.7 or > 2.0) FontScale = 1.0;
         if (Language is not ("en" or "nl")) Language = "en";
+        if (Theme is not ("dark" or "light" or "n1mm")) Theme = DarkTheme ? "dark" : "light";
         return this;
     }
 }

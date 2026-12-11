@@ -5,7 +5,7 @@
     test, tag (vX.Y.Z) and publish the release automatically.
   -->
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>ON3VZ</Authors>
     <Company>ON3VZ</Company>
     <Product>CallPeek</Product>

@@ -28,44 +28,76 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <!-- Toolbar -->
-    <DockPanel Grid.Row="0" Margin="10,4,6,0" LastChildFill="False">
-      <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="12"
-                 Foreground="{DynamicResource TextMutedBrush}" Text="{Binding OperatingAs}" />
-      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-        <Button x:Name="PinButton" Style="{StaticResource IconButton}" Content="&#xE718;" Click="Pin_Click" ToolTip="{l:Loc AlwaysOnTop}" />
-        <Button Style="{StaticResource IconButton}" Content="&#xE897;" Click="Help_Click" ToolTip="{l:Loc Help}" />
-        <Button Style="{StaticResource IconButton}" Content="&#xE713;" Click="Settings_Click" ToolTip="{l:Loc Settings}" />
-      </StackPanel>
-    </DockPanel>
+    <!-- Update banner + toolbar -->
+    <StackPanel Grid.Row="0">
+      <Border Background="{DynamicResource AccentBgBrush}" Padding="12,6"
+              Visibility="{Binding UpdateText, Converter={StaticResource Vis}}">
+        <DockPanel LastChildFill="True">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Content="{l:Loc InstallUpdate}" Padding="10,2" Click="InstallUpdate_Click" IsEnabled="{Binding UpdateIdle}" />
+            <Button Content="{l:Loc Later}" Padding="10,2" Margin="6,0,0,0" Click="LaterUpdate_Click" IsEnabled="{Binding UpdateIdle}" />
+          </StackPanel>
+          <TextBlock Text="{Binding UpdateText}" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12"
+                     Foreground="{DynamicResource TextBrush}" Margin="0,0,8,0" />
+        </DockPanel>
+      </Border>
+      <DockPanel Margin="10,4,6,0" LastChildFill="False">
+        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="12"
+                   Foreground="{DynamicResource TextMutedBrush}" Text="{Binding OperatingAs}" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="PinButton" Style="{StaticResource IconButton}" Content="&#xE718;" Click="Pin_Click" ToolTip="{l:Loc AlwaysOnTop}" />
+          <Button Style="{StaticResource IconButton}" Content="&#xE897;" Click="Help_Click" ToolTip="{l:Loc Help}" />
+          <Button Style="{StaticResource IconButton}" Content="&#xE713;" Click="Settings_Click" ToolTip="{l:Loc Settings}" />
+        </StackPanel>
+      </DockPanel>
+    </StackPanel>
 
     <!-- Waiting placeholder -->
     <TextBlock Grid.Row="1" Margin="16,18,16,18" FontSize="15" TextWrapping="Wrap"
                Foreground="{DynamicResource TextMutedBrush}" Text="{Binding WaitingText}"
                Visibility="{Binding HasResult, Converter={StaticResource InvVis}}" />
 
-    <!-- Call, name, location -->
-    <StackPanel Grid.Row="1" Margin="16,2,16,8" Visibility="{Binding HasResult, Converter={StaticResource Vis}}">
-      <DockPanel LastChildFill="False">
-        <TextBlock DockPanel.Dock="Left" Text="{Binding Call}" FontFamily="{StaticResource MonoFont}"
-                   FontSize="38" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
-        <Border DockPanel.Dock="Left" Margin="10,0,0,0" VerticalAlignment="Center" CornerRadius="4" Padding="6,2"
-                Background="{DynamicResource SuccessBgBrush}" Visibility="{Binding IsLogged, Converter={StaticResource Vis}}">
-          <TextBlock Text="{Binding LoggedText}" FontSize="12" Foreground="{DynamicResource LoggedBrush}" />
-        </Border>
-        <Border DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="4" Padding="10,3"
-                Background="{DynamicResource AccentBgBrush}" Visibility="{Binding Badge, Converter={StaticResource Vis}}">
-          <TextBlock Text="{Binding Badge}" FontSize="12" Foreground="{DynamicResource AccentBrush}" />
-        </Border>
-      </DockPanel>
-      <TextBlock TextTrimming="CharacterEllipsis" Visibility="{Binding CallName, Converter={StaticResource Vis}}">
-        <Run Text="{Binding CallName, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
-        <Run Text="{Binding FullNameShown, Mode=OneWay}" FontSize="15" Foreground="{DynamicResource TextMutedBrush}" />
-      </TextBlock>
-      <TextBlock x:Name="LocationText" FontSize="15" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
-                 Foreground="{DynamicResource TextMutedBrush}" Text="{Binding Location}"
-                 Visibility="{Binding ShowLocation, Converter={StaticResource Vis}}" />
-    </StackPanel>
+    <!-- Call, name, country, location, photo -->
+    <Grid Grid.Row="1" Margin="16,2,16,8" Visibility="{Binding HasResult, Converter={StaticResource Vis}}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{Binding Call}" FontFamily="{StaticResource MonoFont}"
+                     FontSize="38" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+          <Border Margin="10,0,0,0" VerticalAlignment="Center" CornerRadius="4" Padding="6,2"
+                  Background="{DynamicResource SuccessBgBrush}" Visibility="{Binding IsLogged, Converter={StaticResource Vis}}">
+            <TextBlock Text="{Binding LoggedText}" FontSize="12" Foreground="{DynamicResource LoggedBrush}" />
+          </Border>
+        </StackPanel>
+        <TextBlock TextTrimming="CharacterEllipsis" Visibility="{Binding CallName, Converter={StaticResource Vis}}">
+          <Run Text="{Binding CallName, Mode=OneWay}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+          <Run Text="{Binding FullNameShown, Mode=OneWay}" FontSize="15" Foreground="{DynamicResource TextMutedBrush}" />
+        </TextBlock>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0" Visibility="{Binding CountryName, Converter={StaticResource Vis}}">
+          <Border VerticalAlignment="Center" Margin="0,0,8,0" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                  Visibility="{Binding Flag, Converter={StaticResource Vis}}">
+            <Image Source="{Binding Flag}" Width="32" Height="24" Stretch="UniformToFill"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+          </Border>
+          <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+            <Run Text="{Binding CountryName, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+            <Run Text="{Binding Continent, Mode=OneWay}" FontSize="14" Foreground="{DynamicResource TextMutedBrush}" />
+          </TextBlock>
+        </StackPanel>
+        <TextBlock x:Name="LocationText" FontSize="15" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                   Foreground="{DynamicResource TextMutedBrush}" Text="{Binding Location}"
+                   Visibility="{Binding ShowLocation, Converter={StaticResource Vis}}" />
+      </StackPanel>
+      <Border Grid.Column="1" Margin="12,4,0,0" VerticalAlignment="Top" CornerRadius="6" ClipToBounds="True"
+              BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+              Visibility="{Binding ShowPhoto, Converter={StaticResource Vis}}">
+        <Image Source="{Binding Photo}" MaxHeight="120" MaxWidth="110" Stretch="Uniform"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+      </Border>
+    </Grid>
 
     <!-- Tiles -->
     <Grid Grid.Row="2" Margin="16,0,16,10" Visibility="{Binding HasResult, Converter={StaticResource Vis}}">

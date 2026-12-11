@@ -62,8 +62,16 @@
         <StackPanel Margin="12">
           <CheckBox x:Name="TopBox" Content="{l:Loc AlwaysOnTop}" Margin="0,0,0,6" />
           <CheckBox x:Name="CompactBox" Content="{l:Loc CompactMode}" Margin="0,0,0,6" />
-          <CheckBox x:Name="DarkBox" Content="{l:Loc DarkTheme}" Margin="0,0,0,6" />
+          <CheckBox x:Name="PhotoBox" Content="{l:Loc ShowPhoto}" Margin="0,0,0,6" />
           <CheckBox x:Name="MilesBox" Content="{l:Loc UseMiles}" Margin="0,0,0,12" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="{l:Loc Theme}" Width="170" VerticalAlignment="Center" />
+            <ComboBox x:Name="ThemeBox" Width="180">
+              <ComboBoxItem Tag="dark" Content="{l:Loc ThemeDark}" />
+              <ComboBoxItem Tag="light" Content="{l:Loc ThemeLight}" />
+              <ComboBoxItem Tag="n1mm" Content="{l:Loc ThemeN1mm}" />
+            </ComboBox>
+          </StackPanel>
           <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
             <TextBlock Text="{l:Loc FontScale}" Width="170" VerticalAlignment="Center" />
             <Slider x:Name="ScaleSlider" Minimum="0.8" Maximum="1.6" TickFrequency="0.1" IsSnapToTickEnabled="True" Width="180" />

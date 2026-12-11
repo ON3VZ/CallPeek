@@ -2,6 +2,22 @@
 
 All notable changes to CallPeek. Version rules: see RELEASING.md.
 
+## [0.2.0] - 2026-12-12
+
+### Added
+- Installer `CallPeek-win-Setup.exe` with shortcuts on the desktop and in the Start menu.
+- Automatic updates from GitHub Releases: CallPeek shows a banner when a new version is available and installs it only when you click "Install and restart".
+- Country on its own line in large text, with the national flag (DXCC entities such as England, Scotland, Sardinia or Canary Islands get their own or the matching flag; no match means no flag, never a wrong one).
+- QRZ photo next to the name. Loaded in the background after the text, cached on disk for 30 days, HTTPS and qrz.com only, max 2 MB. Can be switched off in Settings.
+- Third theme "N1MM" using the Windows system colours, so CallPeek looks like part of N1MM Logger+.
+
+### Changed
+- City and state are shown below the country instead of in one line with it.
+- Build pipeline updated to current GitHub Actions versions.
+
+### Upgrading from 0.1.0
+- Install once with `CallPeek-win-Setup.exe`. Settings, stations, cache and QRZ login are kept. The folder with the 0.1.0 zip can be deleted afterwards.
+
 ## [0.1.0] - 2026-12-11
 
 First test version (core).

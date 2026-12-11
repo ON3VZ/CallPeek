@@ -74,4 +74,14 @@
 5. Click OK. Type a call in the Entry Window and press Space: CallPeek shows the station.
 
 Nothing is sent to Log4OM or any other program. CallPeek only listens.</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeN1mm" xml:space="preserve"><value>N1MM (Windows colours)</value></data>
+  <data name="ShowPhoto" xml:space="preserve"><value>Show QRZ photo</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>CallPeek {0} is available.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Install and restart</value></data>
+  <data name="Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Downloading update...</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Update failed: {0}</value></data>
 </root>
