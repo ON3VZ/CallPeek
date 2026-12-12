@@ -104,9 +104,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${{ needs.build.outputs.version }}"
-          pre=""
-          if [[ "$v" == 0.* ]]; then pre="--prerelease"; fi
           gh release create "v$v" Releases/* \
             --target "${{ github.sha }}" \
             --title "CallPeek $v" \
-            --notes-file notes.md $pre
+            --notes-file notes.md \
+            --latest
+
+  # Keeps the fixed link .../releases/latest/download/CallPeek-win-Setup.exe working:
+  # the current version must be a normal (not pre-) release and marked as latest.
+  ensure-latest:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && needs.build.outputs.release == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Make current version a normal, latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="v${{ needs.build.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --prerelease=false --latest
+            echo "$tag is now the latest release"
+          else
+            echo "No release $tag yet, nothing to do"
+          fi

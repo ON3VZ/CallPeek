@@ -20,7 +20,7 @@ CallPeek only **listens**. It never sends anything to N1MM, Log4OM or any other 
 
 ## Install
 
-1. Download `CallPeek-win-Setup.exe` from the latest release on the **Releases** page of this repository.
+1. Download the installer: **[CallPeek-win-Setup.exe](https://github.com/ON3VZ/CallPeek/releases/latest/download/CallPeek-win-Setup.exe)** (always the newest version). Release notes of every version: [Releases](https://github.com/ON3VZ/CallPeek/releases).
 2. Run it. Windows SmartScreen may warn because the program is not code-signed: click **More info**, then **Run anyway**.
 3. CallPeek installs for your Windows user (no administrator rights needed) and puts a shortcut on the desktop and in the Start menu.
 

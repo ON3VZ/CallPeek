@@ -10,7 +10,11 @@
    - creates tag `vX.Y.Z` and a GitHub Release with the changelog section as release notes.
 4. If the tag already exists, nothing is released (a normal push without a version bump is just built and tested).
 
-Versions `0.x.y` are published as **pre-release** (test versions). From `1.0.0` they are normal releases.
+Every version, also `0.x.y`, is published as a normal release and marked **latest**, so this fixed link always downloads the newest installer:
+
+`https://github.com/ON3VZ/CallPeek/releases/latest/download/CallPeek-win-Setup.exe`
+
+The version number itself shows the status: `0.x` is still in development, `1.0.0` is the version approved for OR80WLD.
 
 Claude prepares every delivery with the new version number and changelog already filled in, so the only manual step is pushing to `main`.
 
